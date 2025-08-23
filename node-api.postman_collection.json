@@ -1,0 +1,100 @@
+{
+	"info": {
+		"_postman_id": "051eb3d5-d9af-4a16-bbaa-ca9fc8ed110f",
+		"name": "node-api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17656703"
+	},
+	"item": [
+		{
+			"name": "signup",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"user_name\":\"jiten roy\",\r\n    \"email\": \"jiten@gmail.com\",\r\n    \"password\": \"123456\",\r\n    \"phone\": \"9733686958\",\r\n    \"address\": \"VILL + PO : Kantabari, PS : Onda, Dist : Bankura, PIN NO : 722122\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/user/signup/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"user",
+						"signup",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "signin",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\":\"jiten@gmail.com\",\r\n    \"password\":\"456789\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/user/signin",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"user",
+						"signin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "updatepassword",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\":\"jiten@gmail.com\",\r\n    \"oldPassword\":\"456789\",\r\n    \"newPassword\":\"123456\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/user/updatepassword/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"user",
+						"updatepassword",
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "http://localhost:3000",
+			"type": "default"
+		}
+	]
+}

@@ -1,23 +1,23 @@
 const mysql = require('mysql2/promise');
 let connection;
 
-function connectToDatabase() {
-    mysql.createConnection({
-        host: 'localhost',
-        user: 'root',
-        password: '', // your MySQL password
-        database: 'suprhwhi_pmbi25' // your database name
-    }).then(conn => {
-        connection = conn;
+async function connectToDatabase() {
+    try {
+        connection = await mysql.createConnection({
+            host: 'localhost',
+            user: 'root',
+            password: '', // your MySQL password
+            database: 'node_api' // your database name
+        });
         console.log('Database connected successfully');
-    }).catch(err => {
+    } catch (err) {
         console.error('Error connecting to the database:', err);
-    });
+    }
 }
 
-function getConnection() {
+async function getConnection() {
     if (!connection) {
-        connectToDatabase();
+        await connectToDatabase();
     }
     return connection;
 }
