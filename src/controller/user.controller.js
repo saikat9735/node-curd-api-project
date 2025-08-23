@@ -17,7 +17,7 @@ async function signInUserController(req, res){
     const password = req.body.password;
     try {
         const loginDetails = await signInUserService(email,password);
-        return res.status(201).json(loginDetails);
+        return res.status(200).json(loginDetails);
     } catch (error) {
         console.log('Error in Sign in :',error);
         return req.status(500).json({ error: 'Internal Server Error' });
