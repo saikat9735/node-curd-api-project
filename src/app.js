@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const {connectToDatabase} = require('./db_config/db');
+const { success } = require('./utils/logger');
 const PORT = process.env.SERVER_PORT || 3000;
 const app = express();
 app.use(express.json());
@@ -25,6 +26,6 @@ app.use('/api/user', userRouter);
 
 
 app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
     connectToDatabase();
+    success(`Server is running on port ${PORT}`)
 });

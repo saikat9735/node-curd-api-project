@@ -1,4 +1,5 @@
-const { getConnection, connectToDatabase } = require('../db_config/db');
+const { getConnection } = require('../db_config/db');
+const { error } = require('../utils/logger');
 
 const jwt = require('jsonwebtoken');
 
@@ -19,9 +20,9 @@ async function signUpUserService(userInfo) {
             phone,
             address
         };
-    } catch (error) {
-        console.error('Error in signup', error)
-        throw error;
+    } catch (err) {
+        error('Error in signup', err)
+        throw err;
     }
 }
 
@@ -43,9 +44,9 @@ async function signInUserService(email, password) {
 
         const token = jwt.sign({ email }, process.env.JWT_SECRET, { expiresIn: '1h' });
         return { message: "Sign in Successfully !!", token: token };
-    } catch (error) {
-        console.error('Error in SignIn', error);
-        throw error;
+    } catch (err) {
+        error('Error in SignIn', err);
+        throw err;
     }
 }
 
@@ -72,11 +73,11 @@ async function updatePasswordService(userInfo) {
             [updatePassword, result[0].user_id, email]
         )
 
-        return {message:"Password reset successfully !!"};
+        return { message: "Password reset successfully !!" };
 
-    } catch (error) {
-        console.error('Error in change password : ', error);
-        throw error;
+    } catch (err) {
+        error('Error in change password : ', err);
+        throw err;
     }
 }
 
